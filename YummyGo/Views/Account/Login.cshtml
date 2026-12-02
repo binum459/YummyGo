@@ -1,0 +1,37 @@
+﻿
+@{
+    ViewData["Title"] = "Login/Signup"; 
+}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4">
+            <h2 class="text-center mb-1">YummyGo</h2>
+            <p class="text-center text-muted mb-4">Login or Signup</p>
+            
+            @if (ViewBag.OTP == null)
+            {
+            <form asp-action="SendOtp" method="post">
+                <div class="form-group mb-3">
+                    <label for="mobileNumber">Mobile Number</label>
+                    <input type="text" class="form-control" id="mobileNumber" name="mobileNumber" value="@ViewBag.MobileNumber" required />
+                </div>
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                <button type="submit" class="btn btn-primary w-100">Send OTP</button>
+            </form>
+            }
+            else
+            {
+                <div class="alert alert-info">Test mode: your OTP is <strong>@ViewBag.OTP</strong></div>
+            <form asp-action="VerifyOtp" method="post">
+                <div class="form-group mb-3">
+                    <label for="otp">Enter OTP</label>
+                    <input type="text" class="form-control" id="otp" name="otp" required />
+                </div>
+                <input type="hidden" name="mobileNumber" value="@ViewBag.MobileNumber" />
+                 <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                <button type="submit" class="btn btn-success w-100">Verify OTP</button>
+            </form>
+            }
+        </div>
+    </div>
+</div>
