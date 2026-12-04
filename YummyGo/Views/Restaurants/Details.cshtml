@@ -1,0 +1,36 @@
+﻿@model YummyGo.Models.Restaurant
+@{
+    ViewData["Title"] = Model.Name;
+}
+<div>
+    <a asp-action="Index" asp-controller="Home" class="btn btn-secondary">Back to Home</a>
+    <h2>@Model.Name</h2>
+    <p>@Model.Cuisine</p> <p>@Model.Rating</p>  <p>@Model.DeliveryTimeMins mins</p>
+      
+</div>
+
+@foreach (var item in ViewBag.MenuItems)
+{
+<div class="card-mb-3 p-3">
+    <h4>@item.Name</h4>
+    
+    @if (item.IsVeg)
+    {
+        <span class="badge bg-success">Veg</span>
+    }
+    else
+    {
+    <span class="badge bg-danger">Non-Veg</span>
+    }
+    @if (item.IsAvailable)
+    {
+    <button class="btn btn-primary btn-sm">Add</button>
+    }
+    else
+    {
+    <button class="btn btn-secondary opacity-50" disabled>Not Available</button>
+    }
+    <p>@item.Description</p>
+    <p>Price:₹@item.Price</p>
+</div>
+}
